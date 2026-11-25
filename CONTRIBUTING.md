@@ -17,3 +17,22 @@ DEV_OUTPUT_PATH=C:\Users\USERNAME\AppData\Roaming\Vencord\themes\system24-dev.th
 4. run `npm run dev`.
 5. make changes to any file in `/src` or the main theme file. the local theme files you listed will automatically be updated, along with the build file in `/build`.
 6. make a pull request with your changes!
+
+## verify the committed build
+
+The GitHub Actions check rebuilds the theme and compares it with the committed CSS. To run the same check locally on a committed revision, run these commands in order:
+
+```sh
+npm run build
+git diff --exit-code -- build/system24.css
+```
+
+## identify the Discord class snapshot
+
+`npm run check-classes` checks the mirror's Stable snapshot. Use `npm run check-classes -- --canary` to check Canary and add `--refresh` to download a fresh copy. After either run, inspect the source, Discord build identifiers, and download time in the cache:
+
+```sh
+node -e "const {source, data, fetchedAt} = require('./.theme-dev/classes.json'); console.log({source, channel: data.channel, fetchedAt: new Date(fetchedAt).toISOString()})"
+```
+
+The download time records when the snapshot was fetched. Compare the version under `channel` with the Discord build you are investigating, especially if the checker misses many selectors at once. For a repeatable check against a saved snapshot, run `npm run check-classes -- --source path/to/snapshot.json`.

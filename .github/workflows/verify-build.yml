@@ -1,0 +1,23 @@
+name: Verify Theme Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Rebuild the theme
+        run: npm run build
+      - name: Check the committed CSS
+        run: git diff --exit-code -- build/system24.css
