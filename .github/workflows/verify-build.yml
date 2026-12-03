@@ -21,3 +21,5 @@ jobs:
         run: npm run build
       - name: Check the committed CSS
         run: git diff --exit-code -- build/system24.css
+      - name: Check the installable theme imports
+        run: npm run verify-theme-imports

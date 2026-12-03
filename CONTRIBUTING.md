@@ -25,7 +25,14 @@ The GitHub Actions check rebuilds the theme and compares it with the committed C
 ```sh
 npm run build
 git diff --exit-code -- build/system24.css
+npm run verify-theme-imports
 ```
+
+The import check covers the main theme file and every standalone flavor.
+
+## update midnight
+
+System24 imports Midnight's built stylesheet by commit in `src/main.css`. To update it, choose the upstream commit that matches the published Midnight stylesheet, verify the commit-pinned URL serves that CSS, then update the import and regenerate the System24 build. Check the theme against the Discord build you use before publishing the update.
 
 ## identify the Discord class snapshot
 
